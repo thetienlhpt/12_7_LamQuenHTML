@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu học tập Tin học 12 - Bài 7 | GV. Nguyễn Tiên</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #f8faf8; color: #1e293b; overflow-x: hidden; }
+    .art-name {
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(135deg, #14532d 0%, #166534 40%, #b45309 80%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    #theme-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.45; transition: background-image 0.4s ease; }
+    #wm-bg { position: fixed; inset: -50%; width: 200%; height: 200%; z-index: 1; pointer-events: none; transform: rotate(-25deg); opacity: 0.055; }
+    .code-box {
+      font-family: 'JetBrains Mono', monospace; background: #0f291e; color: #ecfdf5;
+      border-left: 4px solid #d97706; border-radius: 0.75rem; padding: 0.85rem 1rem;
+      font-size: 0.85rem; line-height: 1.5; overflow-x: auto; white-space: pre;
+    }
+    .code-box code {
+      display: block; font-family: inherit; white-space: inherit;
+    }
+    .tag-pill { font-family: 'JetBrains Mono', monospace; background: rgba(20,83,45,0.1); color: #14532d; padding: 0.08rem 0.32rem; border-radius: 0.3rem; font-weight: 600; font-size: 0.9em; }
+    .shake { animation: shake 0.32s ease; }
+    .confetti { position: fixed; top: -10px; width: 9px; height: 12px; z-index: 60; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(680deg); opacity: 0; } }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <div id="theme-bg"></div>
+  <div id="wm-bg"></div>
+
+  <!-- HEADER CỐ ĐỊNH TRÊN MỌI THIẾT BỊ + SỐ LƯỢT LÀM BÀI -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-amber-500/70 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2">
+      <div class="grid grid-cols-12 items-center gap-1">
+        <div class="col-span-4 sm:col-span-3">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-green-900 text-amber-300 font-extrabold text-xs sm:text-sm">
+            Tin học 12
+          </span>
+        </div>
+        <div class="col-span-8 sm:col-span-6 text-right sm:text-center">
+          <h1 class="text-xs sm:text-sm md:text-base font-extrabold uppercase text-green-900 leading-tight">
+            Trường THPT Long Hải - Phước Tỉnh
+          </h1>
+          <p class="hidden sm:block text-[11px] font-semibold text-amber-700">Bài 7. HTML và cấu trúc trang web</p>
+        </div>
+        <div class="col-span-12 sm:col-span-3 flex items-center justify-between sm:justify-end border-t sm:border-0 border-green-100 pt-1 sm:pt-0 mt-1 sm:mt-0">
+          <span class="sm:hidden text-[11px] font-semibold text-amber-700">Bài 7. HTML & Cấu trúc trang web</span>
+          <span class="art-name text-lg sm:text-2xl font-bold px-2 py-0.5 rounded-xl bg-amber-50/80 border border-amber-300/70 select-none">
+            GV. Nguyễn Tiên
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-1.5 pt-1.5 border-t border-green-100 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-amber-500 text-white font-bold">
+            Lượt làm bài: <strong id="hdr-attempt">1</strong>
+          </span>
+          <span id="hdr-student" class="hidden md:inline-block px-2.5 py-0.5 rounded-full bg-green-50 text-green-900 border border-green-200 font-semibold"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="toggleSound()" class="px-2.5 py-1 rounded-full bg-green-50 hover:bg-green-100 text-green-900 border border-green-200 font-semibold cursor-pointer">
+            <span id="sound-txt">🔊 Âm thanh</span>
+          </button>
+          <button type="button" onclick="openSheetModal()" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-semibold cursor-pointer">
+            📊 Google Sheet GV
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="relative z-10 flex-1 max-w-4xl w-full mx-auto px-3 sm:px-6 py-5 flex flex-col justify-center">
+    <!-- MÀN HÌNH 1: NHẬP HỌ TÊN & LỚP -->
+    <section id="view-start" class="pop-in bg-white/95 rounded-3xl shadow-xl border-2 border-green-800/20 overflow-hidden">
+      <div class="bg-gradient-to-r from-green-900 via-green-800 to-amber-700 px-5 sm:px-8 py-6 text-white">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-200">Đề cương ôn tập Tin học 12 (Cuối HKI)</p>
+        <p class="text-xs sm:text-sm font-semibold text-green-100 mt-1">
+          CHỦ ĐỀ F: GIẢI QUYẾT VẤN ĐỀ VỚI SỰ TRỢ GIÚP CỦA MÁY TÍNH - TẠO TRANG WEB
+        </p>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-amber-300 mt-1">BÀI 7. HTML VÀ CẤU TRÚC TRANG WEB</h2>
+        <div class="mt-3 pt-2 border-t border-white/15 flex justify-between text-xs text-amber-100">
+          <span>Lượt làm bài: <strong id="start-attempt">1</strong></span>
+          <span class="font-bold">GV. Nguyễn Tiên</span>
+        </div>
+      </div>
+
+      <form id="start-form" class="p-5 sm:p-8 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="in-name" class="block text-sm font-bold text-green-900 mb-1">Họ và tên *</label>
+            <input id="in-name" type="text" autocomplete="name" placeholder="Nhập họ và tên học sinh"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-green-800/25 focus:border-green-700 outline-none bg-white" />
+          </div>
+          <div>
+            <label for="in-class" class="block text-sm font-bold text-green-900 mb-1">Lớp *</label>
+            <input id="in-class" type="text" autocomplete="off" placeholder="VD: 12A1"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-green-800/25 focus:border-amber-600 outline-none bg-white uppercase" />
+          </div>
+        </div>
+        <p id="start-err" class="hidden text-sm font-semibold text-red-600"></p>
+        <div class="pt-2 flex justify-end">
+          <button id="btn-start" type="submit"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-green-800 to-amber-600 hover:from-green-900 hover:to-amber-700 text-white font-extrabold shadow-lg cursor-pointer touch-manipulation">
+            BẮT ĐẦU LÀM BÀI →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- MÀN HÌNH 2: LÀM BÀI TỪNG CÂU -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="bg-white/95 rounded-2xl p-3 sm:p-4 shadow border border-green-800/20">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-green-50 border border-green-200 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-green-800">HOÀN THÀNH</div>
+            <div class="text-base sm:text-lg font-extrabold text-green-950"><span id="st-done">0</span>/15</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-emerald-800">ĐÚNG</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-700" id="st-right">0</div>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-red-700">SAI</div>
+            <div class="text-base sm:text-lg font-extrabold text-red-600" id="st-wrong">0</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-2">
+            <div class="text-[11px] font-bold text-amber-800">LƯỢT LÀM BÀI</div>
+            <div class="text-base sm:text-lg font-extrabold text-amber-700" id="st-attempt">1</div>
+          </div>
+        </div>
+        <div class="mt-2.5 w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="prog-bar" class="h-full bg-gradient-to-r from-green-700 to-amber-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="q-card" class="pop-in rounded-3xl shadow-xl border-2 border-green-800/20 p-5 sm:p-7 transition-colors duration-300">
+        <div class="flex items-center justify-between border-b border-black/10 pb-2.5 mb-4 select-none">
+          <span id="q-badge" class="px-3 py-1 rounded-xl bg-green-900 text-amber-300 text-xs sm:text-sm font-extrabold">Câu 1 / 15</span>
+          <span class="text-xs sm:text-sm font-bold text-green-900/70 italic">GV. Nguyễn Tiên</span>
+        </div>
+
+        <div id="q-body" class="space-y-3"></div>
+        <div id="q-options" class="mt-4 space-y-2.5"></div>
+        <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-2xl border-2 text-sm"></div>
+
+        <div class="mt-6 pt-4 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span id="q-student-line" class="text-xs font-semibold text-slate-600"></span>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+            <button id="btn-next" type="button" onclick="nextQuestion()" disabled
+              class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-green-800 to-amber-600 hover:from-green-900 hover:to-amber-700 disabled:bg-slate-300 disabled:from-slate-300 disabled:to-slate-300 disabled:text-slate-500 text-white font-extrabold text-sm shadow cursor-pointer disabled:cursor-not-allowed disabled:shadow-none">
+              CÂU TIẾP THEO →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH 3: TỔNG KẾT -->
+    <section id="view-result" class="hidden pop-in bg-white/95 rounded-3xl shadow-2xl border-2 border-amber-500/60 overflow-hidden">
+      <div class="bg-gradient-to-r from-green-900 via-green-800 to-amber-700 px-6 py-7 text-center text-white">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-amber-300/50 text-amber-200 text-xs font-bold mb-2">
+          TỔNG KẾT • LƯỢT LÀM BÀI: <strong id="res-attempt-badge" class="text-white">1</strong>
+        </span>
+        <h2 id="res-heading" class="text-2xl sm:text-3xl font-extrabold text-amber-300"></h2>
+        <p id="res-sub" class="mt-2 text-sm text-green-50 max-w-xl mx-auto"></p>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-5">
+        <div class="bg-gradient-to-br from-green-50 to-amber-50/70 border border-green-800/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+          <div>Họ tên: <strong id="res-name" class="text-green-950"></strong></div>
+          <div>Lớp: <strong id="res-class" class="text-amber-800"></strong></div>
+          <div>Số lượt làm bài: <strong id="res-attempt" class="text-amber-600">1</strong></div>
+          <div>Vào lúc: <strong id="res-time" class="text-slate-700"></strong></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-emerald-900">Số câu đạt</div>
+            <div class="text-2xl sm:text-3xl font-black text-emerald-700 mt-1"><span id="res-score">0</span>/15</div>
+          </div>
+          <div class="bg-red-50 border-2 border-red-300 rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-red-900">Số câu sai</div>
+            <div class="text-2xl sm:text-3xl font-black text-red-600 mt-1" id="res-wrong">0</div>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-amber-900">Lượt hiện tại</div>
+            <div class="text-2xl sm:text-3xl font-black text-amber-600 mt-1" id="res-attempt-big">1</div>
+          </div>
+        </div>
+
+        <div id="sheet-status" class="px-4 py-3 rounded-2xl border text-xs sm:text-sm font-semibold bg-slate-50 border-slate-200 text-slate-700">
+          Đang lưu kết quả lên Google Sheet...
+        </div>
+
+        <div class="pt-1 flex justify-center">
+          <button type="button" onclick="retryQuiz()"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-600 to-green-800 hover:from-amber-700 hover:to-green-900 text-white font-extrabold text-base shadow-xl cursor-pointer">
+            ↻ LÀM LẠI BÀI (ĐẢO CÂU HỎI)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 text-center py-2.5 px-4 text-xs text-slate-600 bg-white/80 border-t border-green-900/10">
+    Tin học 12 • THPT Long Hải - Phước Tỉnh • <strong>GV. Nguyễn Tiên</strong>
+  </footer>
+
+  <!-- MODAL GOOGLE SHEET CHO GIÁO VIÊN -->
+  <div id="sheet-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border-2 border-green-800 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-2.5">
+        <h3 class="font-extrabold text-green-900 text-base sm:text-lg">Cấu hình Google Sheet (5 cột)</h3>
+        <button type="button" onclick="closeSheetModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">
+        Sheet lưu 5 cột: <strong>Thời gian vào làm bài</strong>, <strong>Họ tên</strong>, <strong>Lớp</strong>, <strong>Lượt làm bài</strong>, <strong>Số câu đúng</strong>.
+      </p>
+      <div class="flex gap-2">
+        <input id="gas-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+          class="flex-1 px-3 py-2 rounded-xl border border-green-300 text-xs sm:text-sm outline-none" />
+        <button type="button" onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-green-800 text-white font-bold text-xs sm:text-sm cursor-pointer">Lưu</button>
+      </div>
+      <p id="gas-saved" class="hidden text-xs font-bold text-emerald-700"></p>
+      <pre class="code-box text-[11px]">function doPost(e) {
+  const s = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const d = JSON.parse(e.postData.contents);
+  s.appendRow([d.thoiGian, d.hoTen, d.lop, d.luotLamBai, d.soCauDung]);
+  return ContentService.createTextOutput("OK");
+}</pre>
+    </div>
+  </div>
+
+  <script>
+    // NỘI DUNG GỐC 100% ĐỀ CƯƠNG BÀI 7 (12 CÂU PHẦN I + 3 CÂU PHẦN II)
+    const QUESTIONS = [
+      { part: 1, text: 'HTML là viết tắt của cụm từ tiếng Anh nào sau đây?',
+        opts: [['A','Hyperlink and Text Markup Language'],['B','HyperText Markup Language'],['C','High-level Text Machine Language'],['D','HyperText Making Language']],
+        ans: 'B', exp: 'HTML là viết tắt của HyperText Markup Language.' },
+      { part: 1, text: 'Tệp văn bản chứa mã nguồn HTML thường được lưu với phần mở rộng nào?',
+        opts: [['A','.docx hoặc .doc'],['B','.html hoặc .htm'],['C','.css hoặc .js'],['D','.exe hoặc .bat']],
+        ans: 'B', exp: 'Tệp mã nguồn HTML thường lưu với phần mở rộng .html hoặc .htm.' },
+      { part: 1, text: 'Phần tử gốc bao trùm toàn bộ nội dung của một tài liệu HTML là phần tử nào?',
+        opts: [['A','<head>'],['B','<body>'],['C','<html>'],['D','<title>']],
+        ans: 'C', exp: 'Phần tử <html> là phần tử gốc bao trùm toàn bộ tài liệu HTML.' },
+      { part: 1, text: 'Dòng khai báo <!DOCTYPE html> thường được đặt ở vị trí nào trong tệp HTML?',
+        opts: [['A','Dòng đầu tiên của tệp HTML'],['B','Bên trong phần tử <body>'],['C','Sau thẻ đóng </html>'],['D','Bên trong phần tử <title>']],
+        ans: 'A', exp: '<!DOCTYPE html> đặt ở dòng đầu tiên của tệp HTML.' },
+      { part: 1, text: 'Điểm khác biệt cơ bản giữa phần tử <head> và phần tử <body> trong cấu trúc trang web là gì?',
+        opts: [['A','<head> chứa nội dung hiển thị chính của trang web, còn <body> chứa thông tin mô tả chung.'],['B','<head> chứa siêu dữ liệu và thông tin cấu hình chung của trang, còn <body> chứa nội dung hiển thị trực tiếp trên vùng làm việc của trình duyệt.'],['C','<head> chỉ dùng cho trang web tĩnh, còn <body> chỉ dùng cho trang web động.'],['D','<head> bắt buộc phải đặt bên trong <body>.']],
+        ans: 'B', exp: '<head> chứa siêu dữ liệu và thông tin cấu hình chung, còn <body> chứa nội dung hiển thị trực tiếp trên trình duyệt.' },
+      { part: 1, text: 'Tại sao quy ước lập trình web hiện đại khuyên nên viết tên thẻ HTML bằng chữ thường (ví dụ <p>, <div>) thay vì chữ hoa (<P>, <DIV>)?',
+        opts: [['A','Vì trình duyệt web đời mới chỉ nhận diện được thẻ viết chữ thường.'],['B','Vì viết chữ hoa sẽ làm trình duyệt báo lỗi cú pháp và không hiển thị trang.'],['C','Vì giúp mã nguồn dễ đọc, thống nhất theo chuẩn chung dù HTML không phân biệt hoa/thường.'],['D','Vì thẻ viết chữ hoa không thể gắn thêm thuộc tính.']],
+        ans: 'C', exp: 'HTML không phân biệt hoa/thường, viết chữ thường giúp mã nguồn dễ đọc và thống nhất.' },
+      { part: 1, text: 'Phát biểu nào sau đây mô tả đúng mối quan hệ giữa thẻ HTML và phần tử HTML?',
+        opts: [['A','Thẻ HTML là từ khóa đánh dấu trong cặp dấu < >; phần tử HTML là cấu trúc đầy đủ gồm thẻ mở, nội dung (nếu có) và thẻ đóng.'],['B','Thẻ HTML bao trùm nhiều phần tử HTML; phần tử HTML chỉ là dấu ngoặc nhọn.'],['C','Mọi phần tử HTML đều bắt buộc phải có cả thẻ mở và thẻ đóng mới hợp lệ.'],['D','Thẻ HTML chỉ dùng để định dạng văn bản, còn phần tử HTML dùng để chèn hình ảnh.']],
+        ans: 'A', exp: 'Thẻ là từ khóa trong < >, phần tử gồm thẻ mở, nội dung (nếu có) và thẻ đóng.' },
+      { part: 1, text: 'Khi xem trang web trên trình duyệt, nội dung của phần tử <title> sẽ xuất hiện ở đâu?',
+        opts: [['A','Ở dòng đầu tiên, cỡ chữ lớn nhất trong vùng nội dung trang web.'],['B','Ở thanh tiêu đề hoặc tên thẻ (tab) của cửa sổ trình duyệt.'],['C','Ở cuối trang web dưới dạng chú thích chân trang.'],['D','Không hiển thị ở bất kỳ vị trí nào trên giao diện người dùng.']],
+        ans: 'B', exp: 'Nội dung <title> hiển thị trên thanh tiêu đề hoặc tab của trình duyệt.' },
+      { part: 1, text: 'Cho đoạn mã HTML sau:',
+        code: `  <!DOCTYPE html>
+   <html>
+   <head>
+           <meta charset="UTF-8">
+           <title>Giới thiệu CLB Tin học</title>
+   </head>
+   <body>
+           <h1>Chào mừng đến với CLB</h1>
+           <p>Nơi chia sẻ đam mê lập trình.</p>
+   </body>
+   </html>`,
+        after: 'Số lượng phần tử HTML (không tính dòng khai báo <!DOCTYPE html>) có trong đoạn mã trên là bao nhiêu?',
+        opts: [['A','5'],['B','6'],['C','7'],['D','8']],
+        ans: 'C', exp: 'Có 7 phần tử HTML: <html>, <head>, <meta>, <title>, <body>, <h1>, <p>.' },
+      { part: 1, text: 'Một học sinh soạn thảo trang web có tiếng Việt có dấu nhưng khi mở bằng trình duyệt lại bị lỗi hiển thị ký tự (lỗi font chữ). Nguyên nhân nào sau đây là hợp lý nhất?',
+        opts: [['A','Học sinh dùng thẻ <h2> thay vì <h1> cho tiêu đề.'],['B','Thiếu khai báo bảng mã ký tự <meta charset="UTF-8"> trong phần tử <head>.'],['C','Lưu tệp với phần mở rộng .html thay vì .htm.'],['D','Đặt thẻ <p> bên trong phần tử <body>.']],
+        ans: 'B', exp: 'Thiếu <meta charset="UTF-8"> trong <head> dẫn đến lỗi hiển thị tiếng Việt có dấu.' },
+      { part: 1, text: 'Quan sát đoạn mã sau:',
+        code: `  <div>
+           <h2>Tin tức</h2>
+           <p>Hôm nay trời <strong>nắng đẹp</strong>.<hr>Chúc các bạn học tốt!</p>
+   </div>`,
+        after: 'Có bao nhiêu thẻ đơn (thẻ không có thẻ đóng đi kèm) xuất hiện trong đoạn mã trên?',
+        opts: [['A','0'],['B','1'],['C','2'],['D','3']],
+        ans: 'B', exp: 'Chỉ có 1 thẻ đơn là <hr>.' },
+      { part: 1, text: 'Một học sinh viết cấu trúc cây HTML như sau để trình bày một mục ghi chú:',
+        code: `  <body>
+           <p>Nội dung thứ nhất
+        <h3>Tiêu đề phụ</h3>
+        <p>Nội dung thứ hai</p>
+           </p>
+   </body>`,
+        after: 'Khi trình duyệt phân tích cú pháp (parse) đoạn mã trên theo chuẩn HTML5, điều gì sẽ xảy ra với cấu trúc cây phần tử?',
+        opts: [['A','Trình duyệt báo lỗi trắng trang vì thẻ <h3> không được phép xuất hiện trong <body>.'],['B','Trình duyệt tự động đóng thẻ <p> đầu tiên ngay trước thẻ <h3>, khiến <h3> và <p> thứ hai nằm ngang cấp với <p> đầu tiên thay vì lồng bên trong.'],['C','Thẻ <h3> và <p> thứ hai sẽ bị trình duyệt xóa bỏ hoàn toàn khỏi giao diện hiển thị.'],['D','Trình duyệt tự động chuyển đổi thẻ <p> bên ngoài thành thẻ <div> để giữ nguyên cấu trúc lồng nhau.']],
+        ans: 'B', exp: 'Trình duyệt tự đóng <p> trước <h3> nên <h3> và <p> thứ hai nằm ngang cấp với <p> đầu tiên.' },
+
+      { part: 2, text: 'Cho đoạn mã nguồn một trang web cơ bản:',
+        code: `   <html>
+   <head>
+           <meta charset="UTF-8">
+           <title>Trang cá nhân</title>
+   </head>
+   <body>
+           <h1>Xin chào!</h1>
+           <p>Tôi là học sinh lớp 12.</p>
+   </body>
+   </html>`,
+        after: 'Xét tính đúng/sai của các nhận định sau:',
+        stmts: [
+          ['a)', 'Phần tử <html> là phần tử gốc của toàn bộ tài liệu HTML trên.', true, '<html> là phần tử gốc của tài liệu HTML.'],
+          ['b)', 'Dòng chữ "Trang cá nhân" sẽ hiển thị to và đậm nhất ở đầu nội dung trang web.', false, '<title> hiển thị trên thanh tiêu đề/tab trình duyệt, không phải ở đầu nội dung trang.'],
+          ['c)', 'Phần tử <h1> và phần tử <p> là hai phần tử con nằm ngang cấp nhau bên trong <body>.', false, '<h1> nằm trong <head> và <p> nằm ngoài </html>, không nằm trong <body>.'],
+          ['d)', 'Nếu xóa dòng <title>Trang cá nhân</title>, trình duyệt sẽ lấy tên tệp HTML (ví dụ index.html) hoặc đường dẫn URL để hiển thị trên tab trình duyệt.', true, 'Không có <title>, trình duyệt hiển thị tên tệp hoặc URL trên tab.']
+        ] },
+      { part: 2, text: 'Khi tìm hiểu về cú pháp thẻ và phần tử HTML, một nhóm học sinh đưa ra các nhận xét sau:',
+        stmts: [
+          ['a)', 'Thẻ đóng của một phần tử HTML luôn có dấu gạch chéo / ngay trước tên thẻ (ví dụ </p>).', true, 'Thẻ đóng luôn có dấu / trước tên thẻ như </p>.'],
+          ['b)', 'Mọi thẻ HTML đều có thể chứa văn bản hoặc các phần tử con khác ở bên trong nó.', false, 'Thẻ đơn (như <br>, <hr>, <meta>) không chứa nội dung lồng bên trong.'],
+          ['c)', 'Thuộc tính của phần tử HTML luôn được viết trong thẻ mở theo dạng tên_thuộc_tính="giá_trị".', true, 'Thuộc tính viết trong thẻ mở theo dạng tên_thuộc_tính="giá_trị".'],
+          ['d)', 'Trong đoạn mã <p id="p1" class="text">Bài học</p>, phần tử <p> có hai thuộc tính và nội dung văn bản là "Bài học".', true, 'Có 2 thuộc tính id và class, nội dung là "Bài học".']
+        ] },
+      { part: 2, text: 'Một học sinh tạo trang web giới thiệu sách bằng Notepad với nội dung:',
+        code: `  <html>
+   <body>
+           <h1>Sách Tin học 12</h1>
+           <br>
+           <p>Bộ sách Kết nối tri thức với cuộc sống.</p>
+   </body>
+   </html>`,
+        after: 'Xét tính đúng/sai của các nhận định sau về tệp mã nguồn này:',
+        stmts: [
+          ['a)', 'Có thể dùng phần mềm Notepad trên Windows để soạn thảo và lưu tệp HTML này.', true, 'Có thể dùng Notepad soạn thảo và lưu tệp .html.'],
+          ['b)', 'Việc thiếu khai báo <!DOCTYPE html> ở đầu tệp làm cho trình duyệt hoàn toàn không thể mở được trang web.', false, 'Thiếu <!DOCTYPE html> trình duyệt vẫn mở được trang web.'],
+          ['c)', 'Thẻ <br> trong đoạn mã có tác dụng tạo một dòng trống ngắt đoạn giữa tiêu đề <h1> và đoạn văn <p>.', true, '<br> tạo ngắt dòng giữa <h1> và <p>.'],
+          ['d)', 'Nếu học sinh lưu tệp này với tên mặc định là baitap.html.txt thì khi nhấp đúp chuột, hệ điều hành sẽ mở tệp dưới dạng văn bản thuần túy thay vì hiển thị giao diện trang web trên trình duyệt.', true, 'Phần mở rộng .txt khiến hệ điều hành mở bằng trình soạn thảo văn bản thuần túy.']
+        ] }
+    ];
+
+    const CARD_BG = ['bg-white/95', 'bg-emerald-50/90', 'bg-amber-50/90', 'bg-lime-50/90', 'bg-yellow-50/85'];
+    const SVG_THEMES = [
+      `url("data:image/svg+xml,%3Csvg width='110' height='110' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 40 L12 55 L25 70 M85 40 L98 55 L85 70 M60 35 L50 75' fill='none' stroke='%23166534' stroke-width='1.3' stroke-opacity='0.15'/%3E%3C/svg%3E")`,
+      `url("data:image/svg+xml,%3Csvg width='110' height='110' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M55 18 C75 35 75 68 55 88 C35 68 35 35 55 18 Z' fill='none' stroke='%23d97706' stroke-width='1.4' stroke-opacity='0.16'/%3E%3C/svg%3E")`,
+      `url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='50,10 86,30 86,70 50,90 14,70 14,30' fill='none' stroke='%2314532d' stroke-width='1.3' stroke-opacity='0.14'/%3E%3C/svg%3E")`,
+      `url("data:image/svg+xml,%3Csvg width='130' height='70' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 35 Q 32 10, 65 35 T 130 35' fill='none' stroke='%23d97706' stroke-width='1.4' stroke-opacity='0.15'/%3E%3C/svg%3E")`
+    ];
+
+    // Thoát ứng dụng mở lại luôn tính lượt từ 1; bấm LÀM LẠI BÀI sẽ tăng lên (+1)
+    let attempt = 1, studentName = '', studentClass = '', startTime = '', quizList = [];
+    let idx = 0, done = 0, right = 0, wrong = 0, answered = false;
+    let tfChoice = [null, null, null, null], soundOn = true, audioCtx = null;
+
+    const GAS_KEY = 'tin12_b7_gas_url';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyGBt2T6jReBymRXnQM0wBff1AP1J2CeLJplwn-EI1TQhZKpw5bWhGQgmjegLdmxVj_/exec';
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getSheetUrl() {
+      return ((localStorage.getItem(GAS_KEY) || '').trim() || DEFAULT_GAS_URL).trim();
+    }
+
+    function initDecor() {
+      const wm = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='90'><text x='12' y='42' fill='%2314532d' font-family='Inter,sans-serif' font-size='13' font-weight='700'>Nguyen Tien</text><text x='105' y='80' fill='%23b45309' font-family='Inter,sans-serif' font-size='13' font-weight='600'>Nguyen Tien</text></svg>`);
+      document.getElementById('wm-bg').style.backgroundImage = `url("data:image/svg+xml,${wm}")`;
+      setTheme(0);
+      syncAttemptUI();
+    }
+
+    function setTheme(i) {
+      document.getElementById('theme-bg').style.backgroundImage = SVG_THEMES[i % SVG_THEMES.length];
+    }
+
+    function syncAttemptUI() {
+      ['hdr-attempt', 'start-attempt', 'st-attempt', 'res-attempt-badge', 'res-attempt', 'res-attempt-big'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = attempt;
+      });
+    }
+
+    function fmtTags(s) {
+      return escapeHtml(s).replace(/(&lt;[^&]+&gt;)/g, '<span class="tag-pill">$1</span>');
+    }
+    function nowStr() {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    function playTone(ok) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const freqs = ok ? [523.25, 659.25, 783.99, 1046.5] : [230, 165];
+        freqs.forEach((f, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = ok ? 'triangle' : 'sawtooth';
+          o.frequency.setValueAtTime(f, t + i * 0.09);
+          g.gain.setValueAtTime(0.001, t + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(ok ? 0.42 : 0.35, t + i * 0.09 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.09 + 0.3);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.32);
+        });
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-txt').textContent = soundOn ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+    }
+
+    function buildQuiz(isRetry) {
+      const p1 = QUESTIONS.filter(q => q.part === 1).map(q => {
+        if (!isRetry) return JSON.parse(JSON.stringify(q));
+        const labels = ['A', 'B', 'C', 'D'];
+        let ans = q.ans;
+        const opts = shuffle(q.opts).map(([k, txt], i) => {
+          if (k === q.ans) ans = labels[i];
+          return [labels[i], txt];
+        });
+        return { ...q, opts, ans };
+      });
+      const p2 = QUESTIONS.filter(q => q.part === 2).map(q => JSON.parse(JSON.stringify(q)));
+      return isRetry ? [...shuffle(p1), ...shuffle(p2)] : [...p1, ...p2];
+    }
+
+    function startQuiz(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const nameInput = document.getElementById('in-name');
+      const classInput = document.getElementById('in-class');
+      const err = document.getElementById('start-err');
+      const n = (nameInput ? nameInput.value : '').trim();
+      const c = (classInput ? classInput.value : '').trim().toUpperCase();
+      if (!n || !c) {
+        if (err) {
+          err.textContent = 'Vui lòng nhập đầy đủ Họ tên và Lớp.';
+          err.classList.remove('hidden');
+        }
+        if (!n && nameInput) nameInput.focus();
+        else if (!c && classInput) classInput.focus();
+        return false;
+      }
+      if (err) err.classList.add('hidden');
+      studentName = n;
+      studentClass = c;
+      const hdrStudent = document.getElementById('hdr-student');
+      if (hdrStudent) {
+        hdrStudent.textContent = `${studentName} • Lớp ${studentClass}`;
+        hdrStudent.classList.remove('hidden');
+      }
+      runSession(false);
+      return false;
+    }
+
+    function retryQuiz() {
+      attempt += 1;
+      runSession(true);
+    }
+
+    function runSession(isRetry) {
+      startTime = nowStr();
+      quizList = buildQuiz(isRetry);
+      idx = 0; done = 0; right = 0; wrong = 0;
+      syncAttemptUI();
+      updateStats();
+      document.getElementById('q-student-line').textContent = `Học sinh: ${studentName} — Lớp: ${studentClass}`;
+      document.getElementById('view-start').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      renderQ();
+    }
+
+    function updateStats() {
+      document.getElementById('st-done').textContent = done;
+      document.getElementById('st-right').textContent = right;
+      document.getElementById('st-wrong').textContent = wrong;
+      document.getElementById('prog-bar').style.width = `${Math.round((done / quizList.length) * 100)}%`;
+    }
+
+    function renderQ() {
+      const q = quizList[idx];
+      answered = false;
+      tfChoice = [null, null, null, null];
+      setTheme(idx);
+
+      const card = document.getElementById('q-card');
+      CARD_BG.forEach(cls => card.classList.remove(cls));
+      card.classList.add(CARD_BG[idx % CARD_BG.length]);
+      card.classList.remove('pop-in', 'shake'); void card.offsetWidth; card.classList.add('pop-in');
+
+      document.getElementById('q-badge').textContent = `Câu ${idx + 1} / ${quizList.length} • Phần ${q.part === 1 ? 'I' : 'II'}`;
+      document.getElementById('q-body').innerHTML =
+        `<p class="text-base sm:text-lg font-bold text-slate-900">${fmtTags(q.text)}</p>` +
+        (q.code ? `<pre class="code-box"><code>${escapeHtml(q.code)}</code></pre>` : '') +
+        (q.after ? `<p class="text-base sm:text-lg font-bold text-slate-900">${fmtTags(q.after)}</p>` : '');
+
+      const fb = document.getElementById('q-feedback');
+      fb.classList.add('hidden'); fb.innerHTML = '';
+
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.disabled = true;
+      nextBtn.textContent = idx === quizList.length - 1 ? 'HOÀN THÀNH BÀI →' : 'CÂU TIẾP THEO →';
+
+      const box = document.getElementById('q-options');
+      box.innerHTML = '';
+
+      if (q.part === 1) {
+        q.opts.forEach(([k, txt]) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.id = `mcq-${k}`;
+          b.onclick = () => pickMCQ(k);
+          b.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-green-900/20 bg-white/95 hover:bg-amber-50 hover:border-amber-500 flex items-start gap-3 cursor-pointer transition';
+          b.innerHTML = `<span class="w-7 h-7 rounded-lg bg-green-900/10 text-green-950 font-extrabold flex items-center justify-center shrink-0">${k}</span><span class="text-sm sm:text-base font-medium">${fmtTags(txt)}</span>`;
+          box.appendChild(b);
+        });
+      } else {
+        q.stmts.forEach(([lbl, txt], i) => {
+          const row = document.createElement('div');
+          row.id = `tf-row-${i}`;
+          row.className = 'p-3.5 rounded-2xl border-2 border-green-900/15 bg-white/95';
+          row.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="text-sm sm:text-base"><strong class="text-green-900">${lbl}</strong> ${fmtTags(txt)}</div>
+              <div id="tf-act-${i}" class="flex items-center gap-2 shrink-0 self-end sm:self-center flex-wrap">
+                <button type="button" id="tf-${i}-T" onclick="pickTF(${i},true)" class="px-3.5 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 font-bold text-xs sm:text-sm cursor-pointer">Đúng</button>
+                <button type="button" id="tf-${i}-F" onclick="pickTF(${i},false)" class="px-3.5 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 font-bold text-xs sm:text-sm cursor-pointer">Sai</button>
+              </div>
+            </div>
+            <p id="tf-exp-${i}" class="hidden mt-2 pt-2 border-t text-xs sm:text-sm italic"></p>`;
+          box.appendChild(row);
+        });
+      }
+    }
+
+    function pickMCQ(k) {
+      if (answered) return;
+      answered = true;
+      const q = quizList[idx], ok = k === q.ans;
+      done++; ok ? right++ : (wrong++, document.getElementById('q-card').classList.add('shake'));
+      playTone(ok); updateStats();
+
+      q.opts.forEach(([key]) => {
+        const b = document.getElementById(`mcq-${key}`);
+        b.disabled = true; b.classList.remove('cursor-pointer', 'hover:bg-amber-50');
+        if (key === q.ans) b.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 flex items-start gap-3 font-semibold';
+        else if (key === k) b.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-red-600 bg-red-100 flex items-start gap-3';
+        else b.classList.add('opacity-60');
+      });
+
+      const fb = document.getElementById('q-feedback');
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.className = 'mt-4 p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 font-bold text-sm';
+        fb.textContent = '🎉 Chính xác!';
+      } else {
+        fb.className = 'mt-4 p-3.5 rounded-2xl border-2 border-red-500 bg-red-50 text-red-950 text-sm';
+        fb.innerHTML = `<div class="font-extrabold text-red-700">❌ Chưa đúng! Đáp án đúng: ${q.ans}.</div><p class="mt-1 italic">Giải thích: ${fmtTags(q.exp)}</p>`;
+      }
+      document.getElementById('btn-next').disabled = false;
+    }
+
+    function pickTF(i, val) {
+      if (answered || tfChoice[i] !== null) return;
+      tfChoice[i] = val;
+      const q = quizList[idx];
+      const [, , isT, exp] = q.stmts[i];
+      const ok = val === isT;
+
+      const tBtn = document.getElementById(`tf-${i}-T`);
+      const fBtn = document.getElementById(`tf-${i}-F`);
+      tBtn.disabled = true;
+      fBtn.disabled = true;
+      tBtn.className = `px-3.5 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-bold ${val ? (ok ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-red-600 bg-red-600 text-white') : 'border-slate-200 bg-slate-100 text-slate-400'}`;
+      fBtn.className = `px-3.5 py-1.5 rounded-xl border-2 text-xs sm:text-sm font-bold ${!val ? (ok ? 'border-emerald-700 bg-emerald-700 text-white' : 'border-red-600 bg-red-600 text-white') : 'border-slate-200 bg-slate-100 text-slate-400'}`;
+
+      const row = document.getElementById(`tf-row-${i}`);
+      const expEl = document.getElementById(`tf-exp-${i}`);
+      if (ok) {
+        row.className = 'p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50';
+        expEl.className = 'mt-2 pt-2 border-t border-emerald-200 text-xs sm:text-sm text-emerald-900 italic';
+        expEl.innerHTML = `Giải thích: ${fmtTags(exp)}`;
+        expEl.classList.remove('hidden');
+      } else {
+        row.className = 'p-3.5 rounded-2xl border-2 border-red-500 bg-red-50';
+        expEl.className = 'mt-2 pt-2 border-t border-red-200 text-xs sm:text-sm text-red-900 italic';
+        expEl.innerHTML = `Giải thích: ${fmtTags(exp)}`;
+        expEl.classList.remove('hidden');
+      }
+
+      const tag = document.createElement('span');
+      tag.className = `text-xs font-extrabold px-2 py-1 rounded-lg text-white ${ok ? 'bg-emerald-700' : 'bg-red-600'}`;
+      tag.textContent = ok ? 'Đúng' : `Sai (${isT ? 'Đúng' : 'Sai'})`;
+      document.getElementById(`tf-act-${i}`).appendChild(tag);
+
+      if (tfChoice.every(v => v !== null)) {
+        answered = true;
+        let subOk = 0;
+        q.stmts.forEach(([, , rightVal], idxStmt) => {
+          if (tfChoice[idxStmt] === rightVal) subOk++;
+        });
+        const allRight = subOk === 4;
+        done++; allRight ? right++ : (wrong++, document.getElementById('q-card').classList.add('shake'));
+        playTone(allRight); updateStats();
+
+        const fb = document.getElementById('q-feedback');
+        fb.classList.remove('hidden');
+        fb.className = `mt-4 p-3.5 rounded-2xl border-2 text-sm font-bold ${allRight ? 'border-emerald-600 bg-emerald-50 text-emerald-900' : 'border-amber-500 bg-amber-50 text-amber-900'}`;
+        fb.textContent = allRight ? '🎉 Tuyệt vời! Đúng cả 4/4 ý!' : `⚠️ Em đúng ${subOk}/4 ý.`;
+
+        document.getElementById('btn-next').disabled = false;
+      }
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (idx < quizList.length - 1) { idx++; renderQ(); } else showResult();
+    }
+
+    function showResult() {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-result').classList.remove('hidden');
+      syncAttemptUI();
+
+      document.getElementById('res-name').textContent = studentName;
+      document.getElementById('res-class').textContent = studentClass;
+      document.getElementById('res-time').textContent = startTime;
+      document.getElementById('res-score').textContent = right;
+      document.getElementById('res-wrong').textContent = wrong;
+
+      const h = document.getElementById('res-heading'), s = document.getElementById('res-sub');
+      if (right >= 10) {
+        h.textContent = '🏆 Chúc mừng em đạt kết quả tốt!';
+        s.textContent = `Em đã hoàn thành xuất sắc ${right}/${quizList.length} câu Bài 7. Hãy tiếp tục phát huy nhé!`;
+        spawnConfetti(); playTone(true);
+      } else {
+        h.textContent = '💪 Cố gắng lên nhé!';
+        s.textContent = `Em đạt ${right}/${quizList.length} câu. Hãy nhấn "LÀM LẠI BÀI" để đảo câu hỏi và luyện tập thêm nhé!`;
+      }
+      sendToSheet();
+    }
+
+    function spawnConfetti() {
+      const cols = ['#14532d', '#16a34a', '#d97706', '#facc15'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.background = cols[i % cols.length];
+        el.style.animationDuration = `${2 + Math.random() * 1.8}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+      }
+    }
+
+    async function sendToSheet() {
+      const url = getSheetUrl();
+      const box = document.getElementById('sheet-status');
+      if (!url) {
+        box.className = 'px-4 py-3 rounded-2xl border text-xs sm:text-sm font-semibold bg-amber-50 border-amber-300 text-amber-900';
+        box.textContent = 'ℹ️ Chưa cấu hình link Google Sheet. Nhấn "📊 Google Sheet GV" ở trên để dán đường dẫn Web App.';
+        return;
+      }
+      const payload = {
+        thoiGian: startTime,
+        hoTen: studentName,
+        lop: studentClass,
+        luotLamBai: attempt,
+        soCauDung: right
+      };
+      try {
+        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+        box.className = 'px-4 py-3 rounded-2xl border text-xs sm:text-sm font-bold bg-emerald-50 border-emerald-400 text-emerald-900';
+        box.textContent = '✅ Đã gửi kết quả (5 cột) lên Google Sheet thành công!';
+      } catch (_) {
+        box.className = 'px-4 py-3 rounded-2xl border text-xs sm:text-sm font-bold bg-red-50 border-red-300 text-red-800';
+        box.textContent = '⚠️ Không gửi được lên Google Sheet, vui lòng kiểm tra lại kết nối hoặc link Web App.';
+      }
+    }
+
+    function openSheetModal() {
+      document.getElementById('gas-url').value = localStorage.getItem(GAS_KEY) || DEFAULT_GAS_URL;
+      document.getElementById('gas-saved').classList.add('hidden');
+      document.getElementById('sheet-modal').classList.remove('hidden');
+    }
+    function closeSheetModal() { document.getElementById('sheet-modal').classList.add('hidden'); }
+    function saveGasUrl() {
+      localStorage.setItem(GAS_KEY, document.getElementById('gas-url').value.trim());
+      const m = document.getElementById('gas-saved');
+      m.textContent = '✅ Đã lưu đường dẫn Google Sheet!';
+      m.classList.remove('hidden');
+    }
+
+    function bindStartEvents() {
+      const form = document.getElementById('start-form');
+      const btn = document.getElementById('btn-start');
+      if (form && !form.dataset.bound) {
+        form.dataset.bound = '1';
+        form.addEventListener('submit', startQuiz);
+      }
+      if (btn && !btn.dataset.bound) {
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', function(ev) {
+          if (form) {
+            ev.preventDefault();
+            startQuiz(ev);
+          }
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      initDecor();
+      bindStartEvents();
+    });
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      initDecor();
+      bindStartEvents();
+    }
+  </script>
+</body>
+</html>
